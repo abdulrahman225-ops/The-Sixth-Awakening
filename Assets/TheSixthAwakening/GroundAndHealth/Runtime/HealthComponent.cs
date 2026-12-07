@@ -18,11 +18,12 @@ namespace SixthAwakening {
   public float Ratio { get { Ensure();return model.Ratio; } }
   public HealthState State { get { Ensure();return model.State; } }
   public bool IsDead { get { Ensure();return model.IsDead; } }
+  public bool IsInvulnerable => Time.time < vulnerableAt;
   private void Awake(){Ensure();}
   private void OnValidate(){maximumHealth=Mathf.Max(1,maximumHealth);invulnerabilitySeconds=Mathf.Max(0,invulnerabilitySeconds);}
   // Call once per confirmed hit, not every rendered frame. Block/parry logic runs before this.
   public bool ApplyDamage(int amount){
-   Ensure();if(amount<=0 || model.IsDead || Time.time<vulnerableAt)return false;
+   Ensure();if(amount<=0 || model.IsDead || IsInvulnerable)return false;
    bool wasAlive=!model.IsDead;
    if(model.Damage(amount)==0)return false;
    vulnerableAt=Time.time+invulnerabilitySeconds;

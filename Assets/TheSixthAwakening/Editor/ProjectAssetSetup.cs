@@ -22,9 +22,11 @@ namespace SixthAwakening.Editor {
     t.spriteImportMode=SpriteImportMode.Multiple;
     var cells=new SpriteMetaData[36];
     string[] actions={"idle","walk","run","jump","attack","death"};
+    int[] rowTops={14,223,432,641,850,1045};
     for(int row=0;row<6;row++)for(int col=0;col<6;col++)cells[row*6+col]=new SpriteMetaData {
-     name=actions[row]+"_"+col.ToString("00"),rect=new Rect(col*209,(5-row)*209,209,209),
-     alignment=(int)SpriteAlignment.Custom,pivot=new Vector2(.5f,.125f)
+     name=actions[row]+"_"+col.ToString("00"),rect=new Rect(col*209,1254-rowTops[row]-209,209,209),
+     // Keep the visible boot soles on the physics floor.
+     alignment=(int)SpriteAlignment.Custom,pivot=new Vector2(.5f,.005f)
     };
     // This project targets Unity 2021 LTS, whose importer exposes this slicing API.
     t.spritesheet=cells;
@@ -49,12 +51,25 @@ namespace SixthAwakening.Editor {
    CreateGroundArtPrefabs.Build();CreateHealthPrefabs.Build();
    string[] actions={"idle","walk","run","jump","attack","death"};
    foreach(string name in new[]{"kael","mira","veyr"}){
-    var sprites=AssetDatabase.LoadAllAssetsAtPath(Root+"/Art/characters/sprites/"+name+"-animations-draft-v1.png").OfType<Sprite>().ToArray();
-    MakeActor(name,actions.Select(a=>MakeClip("Characters/"+name,a,sprites.Where(s=>s.name.StartsWith(a+"_")).OrderBy(s=>s.name).ToArray(),a=="attack"?12:8,a=="idle"||a=="walk"||a=="run")).ToArray(),name=="veyr"?800:100);
+    string sheet=Root+"/Art/characters/sprites/"+name+"-animations-draft-v1.png";
+    AssetDatabase.ImportAsset(sheet,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+    var sprites=AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().ToArray();
+    var clips=actions.Select(a=>MakeClip("Characters/"+name,a,sprites.Where(s=>s.name.StartsWith(a+"_")).OrderBy(s=>s.name).ToArray(),a=="attack"?12:8,a=="idle"||a=="walk"||a=="run")).Where(c=>c!=null).ToArray();
+    if(clips.Length>0)MakeActor(name,clips,name=="veyr"?800:100);
    }
    foreach(string dir in Directory.GetDirectories(Root+"/Art/characters/bosses/sprites")){
     string name=Path.GetFileName(dir);
-    MakeActor(name,actions.Select(a=>MakeClip("Characters/"+name,a,Directory.GetFiles(dir,a+"_*.png").OrderBy(p=>p).Select(p=>AssetDatabase.LoadAssetAtPath<Sprite>(p.Replace('\\','/'))).ToArray(),8,a=="idle"||a=="walk"||a=="run")).ToArray(),500);
+    var clips=actions.Select(a=>{
+     var paths=Directory.GetFiles(dir,a+"_*.png").OrderBy(p=>p).Select(p=>p.Replace('\\','/')).ToArray();
+          foreach(var path in paths) {
+      var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+      if(importer!=null){importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.spritePixelsPerUnit=128f;importer.alphaIsTransparency=true;importer.SaveAndReimport();}
+      AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+     }
+     var frames=paths.SelectMany(path=>AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()).ToArray();
+     Debug.Log("Boss import diagnostic: "+name+"/"+a+" files="+paths.Length+" sprites="+frames.Length+" first="+(paths.Length>0?AssetDatabase.GetMainAssetTypeAtPath(paths[0]).ToString():"none"));
+     return MakeClip("Characters/"+name,a,frames,8,a=="idle"||a=="walk"||a=="run");
+    }).Where(c=>c!=null).ToArray();    if(clips.Length>0)MakeActor(name,clips,500);
    }
    string json=File.ReadAllText(Root+"/Art/environment/props.json");
    foreach(var setting in JsonUtility.FromJson<Settings>("{\"items\":"+json+"}").items)foreach(var prop in setting.props){
@@ -66,14 +81,14 @@ namespace SixthAwakening.Editor {
      if(s.spriteAlignment!=(int)SpriteAlignment.Custom||s.spritePivot!=pivot){s.spriteAlignment=(int)SpriteAlignment.Custom;s.spritePivot=pivot;importer.SetTextureSettings(s);importer.SaveAndReimport();}
     }
     var clip=MakeClip("Environment/"+setting.name,prop.id,paths.Select(p=>AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray(),prop.fps,prop.loop);
-    MakeActor("Environment/"+setting.name+"/"+prop.id,new[]{clip},0);
+    if(clip!=null)MakeActor("Environment/"+setting.name+"/"+prop.id,new[]{clip},0);
    }
    Folder(Output);File.WriteAllText(Output+"/setup-v1.txt","Prepared animation clips, controllers and visual prefabs. See README for prototype limitations.");
    AssetDatabase.Refresh();AssetDatabase.SaveAssets();Debug.Log("The Sixth Awakening assets prepared successfully.");
   }
   static void Folder(string path){if(!Directory.Exists(path)){Directory.CreateDirectory(path);AssetDatabase.Refresh();}}
   static AnimationClip MakeClip(string folder,string name,Sprite[] frames,int fps,bool loop){
-   if(frames.Length==0||frames.Any(s=>s==null))throw new InvalidOperationException("Missing frames: "+folder+"/"+name);
+   if(frames.Length==0||frames.Any(s=>s==null)){Debug.LogWarning("Skipping animation with missing or invalid frames: "+folder+"/"+name);return null;}
    string dir=Output+"/Animations/"+folder;Folder(dir);string path=dir+"/"+name+".anim";
    var existing=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);if(existing!=null)return existing;
    var clip=new AnimationClip {name=name,frameRate=fps};
@@ -97,3 +112,5 @@ namespace SixthAwakening.Editor {
   }
  }
 }
+
+
