@@ -1387,6 +1387,7 @@ namespace SixthAwakening.Finale  // groups the Level 6 scripts
         {
             checkpointX = point.x;  // checkpoint x
             checkpointY = point.y;  // checkpoint y
+            Health = MaximumHealth;  // a checkpoint restores full health
             Inventory.Add("awakening-mark");  // add the awakening mark to the inventory
             Sound("seal");  // checkpoint sound
         }

@@ -38,7 +38,7 @@ public class Collector : BossController  // the Collector inherits everything fr
 
         if (state == 0) //shuffle towards Kael
         {
-            vulnerable = false;  // guarded while walking
+            vulnerable = false;  // not open while walking (hits do normal damage)
             FacePlayer();  // look at Kael
             float distance = Mathf.Abs(player.transform.position.x - transform.position.x);  // how far away Kael is
             if (distance > reach - 0.4f)  // if Kael is out of reach
@@ -105,7 +105,7 @@ public class Collector : BossController  // the Collector inherits everything fr
             if (timer <= 0)  // when the rest ends
             {
                 state = 0;  // back to walking
-                vulnerable = false;  // guarded again
+                vulnerable = false;  // the open window is over (normal damage again)
                 timer = angry ? 0.8f : 1.3f;  // wait before the next attack
             }
         }

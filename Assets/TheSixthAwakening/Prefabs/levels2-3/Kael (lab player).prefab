@@ -280,7 +280,7 @@ MonoBehaviour:
     m_Bits: 256
   attackPoint: {fileID: 3412939414178711179}
   attackRange: 0.9
-  attackDamage: 20
+  attackDamage: 28
   attackCooldown: 0.5
   isParrying: 0
   parryDuration: 0.25

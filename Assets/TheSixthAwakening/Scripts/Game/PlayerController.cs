@@ -25,7 +25,7 @@ public class PlayerController : MonoBehaviour  // the player movement script, on
 
     public Transform attackPoint;       //point in front of the sword
     public float attackRange = 0.9f;  // how far the sword reaches
-    public int attackDamage = 20;  // damage of one sword strike
+    public int attackDamage = 28;  // damage of one sword strike (the same 28 as Levels 4 and 6)
     public float attackCooldown = 0.5f;  // seconds between strikes
     private float nextAttackTime = 0f;  // earliest time the next strike is allowed
 
@@ -201,6 +201,14 @@ public class PlayerController : MonoBehaviour  // the player movement script, on
         body.velocity = new Vector2(side * 4f, 2f);              //Level 6 knockback strength
         knockTime = 0.16f;                                       //Level 6 knockback length
         facingRight = side < 0;                                  //keep looking at the attacker
+    }
+
+    // Used when Kael lands on a boss's head: he slides off forwards, so jumping over the boss always works.
+    public void SlideOff()  // pushes Kael off the top of a boss the way he faces
+    {
+        float side = facingRight ? 1 : -1;  // the way Kael faces
+        body.velocity = new Vector2(side * 4f, 3f);  // forwards and a little up
+        knockTime = 0.16f;  // no steering for a moment, like a knockback
     }
 
     // Used by the boss scripts: a parry only counts while the player faces the attacker.

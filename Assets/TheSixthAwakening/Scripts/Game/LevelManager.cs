@@ -52,17 +52,18 @@ public class LevelManager : MonoBehaviour  // the Level Manager script, one in e
         }
     }
 
-    public void SetCheckpoint(GameObject checkpoint)  // saves a new checkpoint
+    public void SetCheckpoint(GameObject checkpoint)  // saves a checkpoint and restores Kael's health (like Levels 4 and 6)
     {
-        if (CurrentCheckpoint != checkpoint)  // only if it is a different checkpoint
+        if (CurrentCheckpoint == checkpoint) return;  // already the current checkpoint (respawning on it does not heal again)
+        CurrentCheckpoint = checkpoint;  // remember it
+        PlayerStats stats = player.GetComponent<PlayerStats>();  // Kael's health script
+        stats.health = stats.maxHealth;  // full health again
+        stats.UpdateUI();  // show the full health bar
+        if (AudioManager.instance != null)  // if the Audio Manager exists
         {
-            CurrentCheckpoint = checkpoint;  // remember it
-            if (AudioManager.instance != null)  // if the Audio Manager exists
-            {
-                AudioManager.instance.PlaySingle(checkpointSound);  // play the checkpoint sound
-            }
-            MessageDisplay.Show("", "Checkpoint saved", 2f);  // tell the player
+            AudioManager.instance.PlaySingle(checkpointSound);  // play the checkpoint sound
         }
+        MessageDisplay.Show("", "Checkpoint saved - health restored", 2f);  // tell the player
     }
 
     public void RespawnPlayer()  // puts the player back after a fall or a lost life
