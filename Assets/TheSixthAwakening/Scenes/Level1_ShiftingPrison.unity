@@ -8440,7 +8440,7 @@ PrefabInstance:
       objectReference: {fileID: 1501656647}
     - target: {fileID: 4723841883663479490, guid: a7f7c12dd13722648be7219df845c020, type: 3}
       propertyPath: m_Name
-      value: Kael (lab player)
+      value: Kael
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7f7c12dd13722648be7219df845c020, type: 3}

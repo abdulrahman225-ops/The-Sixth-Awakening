@@ -9117,7 +9117,7 @@ GameObject:
   - component: {fileID: 788403092}
   - component: {fileID: 788403091}
   m_Layer: 8
-  m_Name: Drifting platform over the gap (Lab 5)
+  m_Name: Drifting platform over the gap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16455,7 +16455,7 @@ GameObject:
   - component: {fileID: 1990687496}
   - component: {fileID: 1990687495}
   m_Layer: 8
-  m_Name: Rising platform (Lab 5)
+  m_Name: Rising platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17233,7 +17233,7 @@ PrefabInstance:
       objectReference: {fileID: 1710560157}
     - target: {fileID: 4723841883663479490, guid: a7f7c12dd13722648be7219df845c020, type: 3}
       propertyPath: m_Name
-      value: Kael (lab player)
+      value: Kael
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7f7c12dd13722648be7219df845c020, type: 3}

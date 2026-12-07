@@ -4121,7 +4121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 608566998}
   m_Layer: 30
-  m_Name: "Stage 1 \u2014 lab challenges"
+  m_Name: "Stage 1 \u2014 challenges"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
