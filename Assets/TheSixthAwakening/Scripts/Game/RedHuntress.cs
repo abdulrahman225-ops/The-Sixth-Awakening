@@ -30,7 +30,7 @@ public class RedHuntress : BossController  // the Red Huntress inherits everythi
 
         if (state == 0) //keep her distance and watch
         {
-            vulnerable = false;  // guarded while watching
+            vulnerable = false;  // not open while watching (hits do normal damage)
             FacePlayer();  // look at Kael
             float distance = Mathf.Abs(player.transform.position.x - transform.position.x);  // how far away Kael is
             float step = 0;  // no step by default
@@ -103,7 +103,7 @@ public class RedHuntress : BossController  // the Red Huntress inherits everythi
             if (timer <= 0)  // when the rest ends
             {
                 state = 0;  // back to watching
-                vulnerable = false;  // guarded again
+                vulnerable = false;  // the open window is over (normal damage again)
                 timer = angry ? 0.9f : 1.4f;  // wait before the next attack
             }
         }

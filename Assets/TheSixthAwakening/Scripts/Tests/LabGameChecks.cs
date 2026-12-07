@@ -130,9 +130,11 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         Line(player.transform.position.y > -3, "L2 falling with the ledge returns Kael to safety (respawn)");  // Kael respawned
 
         // checkpoint 1 then fall
+        stats.health = 90; stats.UpdateUI();  // hurt Kael before the checkpoint
         Teleport(player, 37, .2f);  // move to the checkpoint
         yield return new WaitForSeconds(.4f);  // wait a moment
         Line(manager.CurrentCheckpoint != null && Mathf.Abs(manager.CurrentCheckpoint.transform.position.x - 37) < .5f, "L2 checkpoint after the fire vents activates");  // the checkpoint is on
+        Line(stats.health == stats.maxHealth, "L2 reaching a checkpoint restores Kael's full health (" + stats.health + ")");  // full health again
         int before = stats.health;  // health before
         Teleport(player, 39.2f, -2);  // drop between the roofs
         yield return new WaitForSeconds(1.5f);  // wait a moment
@@ -173,7 +175,7 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         Line(huntress.active && huntress.bossHud.activeSelf, "L2 entering the arena starts the Red Huntress fight and shows her health bar");  // the fight started and her health bar shows
         int hpBefore = huntress.health;  // her health before
         huntress.TakeHit(40);  // hit her
-        Line(huntress.vulnerable || huntress.health == hpBefore, "L2 the Huntress cannot be hurt while guarded");  // no damage while guarded
+        Line(huntress.health < hpBefore, "L2 the Huntress can be hit at any time, like the Level 4 and 6 bosses (" + hpBefore + " -> " + huntress.health + ")");  // damage even when she is not recovering
         stats.health = 150; stats.UpdateUI();  // heal Kael
         float fightEnd = Time.time + 12;  // watch for 12 seconds
         bool warned = false, playerHurt = false;  // warning seen, Kael hurt
@@ -186,9 +188,31 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         }
         Line(warned, "L2 Huntress shows a floor warning before attacking");  // a warning showed
         Line(playerHurt, "L2 Huntress attacks can hurt Kael");  // Kael was hurt
+
+        // walking into the Huntress is blocked, but a running jump clears her
+        var body = player.GetComponent<Rigidbody2D>();  // Kael's Rigidbody 2D
+        stats.health = 150; stats.UpdateUI();  // heal Kael
+        stats.MakeImmune(5f);  // no hits during this check
+        Teleport(player, huntress.transform.position.x - 2.5f, .2f);  // stand left of her
+        yield return new WaitForSeconds(.2f);  // wait a moment
+        for (float t = 0; t < 1f; t += Time.deltaTime)  // run right into her for a second
+        {
+            body.velocity = new Vector2(5.5f, body.velocity.y);  // run right
+            yield return null;  // wait a frame
+        }
+        Line(player.transform.position.x < huntress.transform.position.x, "L2 Kael cannot walk through the Red Huntress");  // still on her left
+        Teleport(player, huntress.transform.position.x - 2.5f, .2f);  // stand left of her again
+        yield return new WaitForSeconds(.2f);  // wait a moment
+        body.velocity = new Vector2(5.5f, 12f);  // a running jump (12 is Kael's jump speed)
+        for (float t = 0; t < 1.2f; t += Time.deltaTime)  // keep running for 1.2 seconds
+        {
+            body.velocity = new Vector2(5.5f, body.velocity.y);  // run right
+            yield return null;  // wait a frame
+        }
+        Line(player.transform.position.x > huntress.transform.position.x + 0.5f, "L2 a running jump carries Kael over the Red Huntress");  // landed on her right
         stats.health = 150; stats.lives = 3; stats.UpdateUI();  // heal Kael and give back his lives
         yield return DefeatBoss(huntress);  // defeat her
-        Line(huntress.defeated, "L2 Red Huntress defeated (only hit during recovery)");  // she is defeated
+        Line(huntress.defeated, "L2 Red Huntress defeated");  // she is defeated
         yield return new WaitForSeconds(3f);  // wait 3 seconds
         Line(manager.levelComplete && manager.exitDoor.activeSelf, "L2 exit (broken roof hatch) opens after the boss");  // the exit is open
         yield return Shot("L2-07-exit-open");  // save a picture
@@ -442,7 +466,7 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
             if (gaoler.vulnerable) gaoler.TakeHit(40);  // open: hit him
             yield return new WaitForSeconds(.25f);  // wait a quarter of a second
         }
-        Line(gaoler.defeated, "L1 Iron Gaoler defeated (only hit during recovery)");  // he is defeated
+        Line(gaoler.defeated, "L1 Iron Gaoler defeated");  // he is defeated
         yield return new WaitForSeconds(3f);  // wait 3 seconds
         var exitGate = GameObject.Find("Exit Gate").GetComponent<PrisonGateController>();  // the exit gate
         Line(exitGate.isOpen && manager.levelComplete && manager.exitDoor.activeSelf, "L1 the exit gate opens after the Gaoler falls");  // it opened
@@ -545,7 +569,7 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         Line(knight.active && knight.bossHud.activeSelf && knight.healthText.text == "HP 300 / 300", "L5 entering the arena starts the Mirror Knight fight (300 HP bar)");  // the fight started with 300 health
         int hpBefore = knight.health;  // his health before
         knight.TakeHit(40);  // hit him
-        Line(knight.vulnerable || knight.health == hpBefore, "L5 the knight cannot be hurt while guarded");  // no damage while guarded
+        Line(knight.health < hpBefore, "L5 the knight can be hit at any time, like the Level 4 and 6 bosses");  // damage even when he is not recovering
 
         bool echoStrike = false, recovered = false;  // what was seen
         end = Time.time + 8;  // give up after 8 seconds
@@ -584,7 +608,7 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         Line(knight.flashShown && TruthFlash.instance.IsShowing(), "L5 at half health a flash of the real throne room interrupts the fight");  // the throne room flash shows
         yield return Shot("L5-07-throne-flash");  // save a picture
         yield return DefeatBoss(knight);  // defeat him
-        Line(knight.defeated, "L5 Mirror Knight defeated (only hit during recovery)");  // he is defeated
+        Line(knight.defeated, "L5 Mirror Knight defeated");  // he is defeated
         yield return new WaitForSeconds(3f);  // wait 3 seconds
         Line(manager.levelComplete && manager.exitDoor.activeSelf, "L5 the mirror portal opens after the knight shatters");  // the portal opened
         yield return Shot("L5-08-exit-open");  // save a picture

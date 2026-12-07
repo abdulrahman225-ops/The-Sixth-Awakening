@@ -23,16 +23,16 @@ namespace SixthAwakening.Finale  // groups the Level 6 scripts
         }
         void OnTriggerEnter2D(Collider2D other)  // called when something enters the checkpoint
         {
-            if (reached) return;  // only once
+            if (reached) return;  // only once (respawning on it after a fall does not heal again)
             if (sanctuary != null)  // in Level 4
             {
                 if (other != sanctuary.playerBody) return;  // only Kael
-                sanctuary.SetCheckpoint(respawn);  // save this checkpoint in Level 4
+                sanctuary.SetCheckpoint(respawn);  // save this checkpoint in Level 4 (restores full health)
             }
             else  // in Level 6
             {
                 if (level == null || other != level.PlayerCollider || level.Stage != 1) return;  // only Kael, only in stage 1
-                level.SetCheckpoint(respawn);  // save this checkpoint in Level 6
+                level.SetCheckpoint(respawn);  // save this checkpoint in Level 6 (restores full health)
             }
             reached = true;  // reached now
             GetComponent<SpriteRenderer>().color = new Color(.85f, 1, .9f);  // light up the sign

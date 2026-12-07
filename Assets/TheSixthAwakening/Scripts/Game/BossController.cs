@@ -6,7 +6,8 @@ using UnityEngine.UI;  // gives access to UI classes (Image, Text)
 // Super class for the Level 1, 2, 3 and 5 bosses (same idea as Lab 6's EnemyController).
 // Every boss attack follows the same readable pattern used in Levels 4 and 6:
 //   warning (a coloured mark on the floor) -> attack -> recovery.
-// The boss only takes damage while recovering or staggered after a parry.
+// Like Levels 4 and 6, the sword hurts the boss at any time; hits while he recovers or is staggered
+// after a parry do 12 extra damage. Kael can jump over the boss but cannot walk through him.
 public class BossController : MonoBehaviour  // the boss super class; every lab boss inherits from it
 {
     public string bossName = "BOSS";  // name shown on the boss health frame
@@ -21,12 +22,12 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
     public Animator anim;  // plays the boss animations (idle, walk, attack, death)
 
     public float arenaMinX, arenaMaxX;  // left and right edges of the arena
+    public float bodyHeight = 1.4f;    //height of the solid body: low enough for Kael to jump over
     public bool active = false;  // true while the fight is going on
-    public bool vulnerable = false;  // true while the boss can be damaged
+    public bool vulnerable = false;  // true while the boss is open (recovering or staggered): hits do extra damage
     public bool defeated = false;  // true once the boss is beaten
 
     public AudioClip hitSound;  // sound when the sword hits the boss
-    public AudioClip blockedSound;  // sound when the sword hits a guarded boss
     public AudioClip warningSound;  // sound when a floor warning appears
     public AudioClip attackSound;  // sound when the attack lands
     public AudioClip parrySound;  // sound of a successful parry
@@ -39,7 +40,7 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
     protected PlayerStats playerStats;  // link to the player's health script
     private Vector3 startPosition;  // where the boss stands at the start (used after a respawn)
     private float flashTime = 0f;  // how long the red hit flash still shows
-    private BoxCollider2D solidBody;   //a solid copy of the hit box, so Kael cannot walk through the boss (like Level 6)
+    private BoxCollider2D solidBody;   //a solid box at the boss's feet, so Kael cannot walk through him but can jump over him
     private Collider2D playerBody;     //Kael's own collider
 
     protected virtual void Start()  // Start runs once when the scene begins (bosses can add to it with override)
@@ -54,16 +55,19 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
         MakeSolidBody();  // build the solid body
     }
 
-    // Level 6 style body: the boss's trigger hit box stays for sword hits, and a solid box of the same size
-    // is added on a child object so Kael bumps into the boss instead of passing through him.
+    // Level 6 style body: the boss's trigger hit box stays for sword hits, and a solid box is added on a child
+    // object so Kael bumps into the boss instead of passing through him. The solid box is only as tall as
+    // bodyHeight, which is lower than Kael's jump (about 2.9 units), so he can jump over the boss.
     void MakeSolidBody()  // creates the solid body collider
     {
         BoxCollider2D hitBox = GetComponent<BoxCollider2D>();  // the boss's existing trigger hit box
         GameObject bodyObject = new GameObject("Solid Body");  // a new child object to hold the solid box
         bodyObject.transform.SetParent(transform, false);  // attach it to the boss without moving it
         solidBody = bodyObject.AddComponent<BoxCollider2D>();  // add a solid (non-trigger) box collider
-        solidBody.size = hitBox.size;  // same size as the hit box
-        solidBody.offset = hitBox.offset;  // same position as the hit box
+        float height = Mathf.Min(hitBox.size.y, bodyHeight);  // the solid box is never taller than bodyHeight
+        float bottom = hitBox.offset.y - hitBox.size.y * 0.5f;  // the bottom of the hit box (the boss's feet)
+        solidBody.size = new Vector2(hitBox.size.x, height);  // as wide as the hit box, but lower
+        solidBody.offset = new Vector2(hitBox.offset.x, bottom + height * 0.5f);  // standing on the same feet as the hit box
         PhysicsMaterial2D slippery = new PhysicsMaterial2D("No Friction");  // a physics material for the solid box
         slippery.friction = 0f;            //Kael slides down the boss's side instead of sticking to it
         solidBody.sharedMaterial = slippery;  // use the no-friction material on the solid box
@@ -78,10 +82,15 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
         float dx = player.transform.position.x - transform.position.x;  // how far Kael is from the boss (negative = on the left)
         if (Mathf.Abs(dx) >= gap) return;  //not touching
 
-        if (playerBody.bounds.min.y >= top - 0.2f)  // Kael's feet are at or above the top of the boss
+        float feet = playerBody.bounds.min.y;  // height of Kael's feet
+        if (feet >= top - 0.2f)  // Kael is above the boss (jumping over him)
         {
-            //Kael landed on the boss's head: knock him off to the side he is on, like a Level 6 bump
-            player.Knockback(transform.position);  // push him off
+            //he only needs help if he lands on the boss's head: slide him off forwards so he finishes the jump
+            bool landing = feet < top + 0.3f && player.GetComponent<Rigidbody2D>().velocity.y <= 0.1f;  // falling onto the top of the boss
+            if (landing)  // he would stand on the boss
+            {
+                player.SlideOff();  // push him off the way he is facing
+            }
         }
         else  // otherwise they are side by side
         {
@@ -106,14 +115,9 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
     public void TakeHit(int damage)  // called by the player's sword
     {
         if (!active || defeated) return;  // ignore hits outside the fight
-        if (!vulnerable)  // if the boss is guarded
+        if (vulnerable)  // the boss is open (recovering or staggered), like Level 6's stagger bonus
         {
-            //striking while the boss is guarded does nothing
-            if (AudioManager.instance != null)  // if the Audio Manager exists
-            {
-                AudioManager.instance.PlaySingle(blockedSound);  // play the blocked sound
-            }
-            return;  // stop here, no damage
+            damage = damage + 12;  // 12 extra damage
         }
         health = health - damage;  // lose health
         if (health < 0) health = 0;  // health cannot go below zero

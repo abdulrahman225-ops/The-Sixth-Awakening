@@ -48,7 +48,7 @@ public class MirrorKnight : BossController  // the Mirror Knight inherits everyt
 
         if (state == 0) //watch Kael and copy him
         {
-            vulnerable = false;  // guarded while watching
+            vulnerable = false;  // not open while watching (hits do normal damage)
             FacePlayer();  // look at Kael
             float distance = Mathf.Abs(player.transform.position.x - transform.position.x);  // how far away Kael is
             float step = 0;  // no step by default
@@ -130,7 +130,7 @@ public class MirrorKnight : BossController  // the Mirror Knight inherits everyt
             if (timer <= 0)  // when the rest ends
             {
                 state = 0;  // back to watching
-                vulnerable = false;  // guarded again
+                vulnerable = false;  // the open window is over (normal damage again)
                 timer = angry ? 1.8f : 2.6f; //time before he attacks on his own
             }
         }

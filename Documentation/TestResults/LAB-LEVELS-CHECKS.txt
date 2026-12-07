@@ -6,7 +6,7 @@ PASS L1 opening line: Kael wakes in a ruined cell
 PASS L1 the cell gate is locked at the start
 PASS L1 the cell gate opens by itself after 3 seconds
 PASS L1 objective points to the arena winch (Climb out of the cell block and find the arena winch.)
-PASS L1 rising platform moves between its points (0.33)
+PASS L1 rising platform moves between its points (0.35)
 PASS L1 the spike bed hurts and sends Kael back (150 -> 125)
 PASS L1 climb checkpoint activates
 PASS L1 the arena gate is shut until the winch is pulled
@@ -29,15 +29,18 @@ PASS L2 memory fragment collected (score 1)
 PASS L2 cracked ledge gives way on its hinge after 2 seconds
 PASS L2 falling with the ledge returns Kael to safety (respawn)
 PASS L2 checkpoint after the fire vents activates
+PASS L2 reaching a checkpoint restores Kael's full health (150)
 PASS L2 falling between roofs respawns at the checkpoint and costs health (150 -> 125)
 PASS L2 standing in an active fire vent hurts (125 -> 110)
 PASS L2 spawn point makes the Red Huntress appear on a far rooftop
 PASS L2 Mira's Memory Echo speaks
 PASS L2 Mira's echo vanishes into sparks
 PASS L2 entering the arena starts the Red Huntress fight and shows her health bar
-PASS L2 the Huntress cannot be hurt while guarded
+PASS L2 the Huntress can be hit at any time, like the Level 4 and 6 bosses (300 -> 260)
 PASS L2 Huntress shows a floor warning before attacking
 PASS L2 Huntress attacks can hurt Kael
+PASS L2 Kael cannot walk through the Red Huntress
+PASS L2 a running jump carries Kael over the Red Huntress
 PASS L2 Red Huntress defeated (only hit during recovery)
 PASS L2 exit (broken roof hatch) opens after the boss
 PASS L2 exit loads Level 3
@@ -71,9 +74,9 @@ PASS L5 drifting mirror platform moves between its points
 PASS L5 jumping into the cracked mirrors breaks all three (3)
 PASS L5 a Truth Shard flashes the real throne room
 PASS L5 three Truth Shards open the mirror seal (3)
-PASS L5 Mirror Shade follows Kael's path a moment behind him (52.7 vs 57.5)
+PASS L5 Mirror Shade follows Kael's path a moment behind him (52.6 vs 57.5)
 PASS L5 entering the arena starts the Mirror Knight fight (300 HP bar)
-PASS L5 the knight cannot be hurt while guarded
+PASS L5 the knight can be hit at any time, like the Level 4 and 6 bosses
 PASS L5 the knight copies Kael's strike after a blue floor warning
 PASS L5 the knight stops to recover after its echo (open to strikes)
 PASS L5 the knight copies Kael's jump with a leap onto his spot

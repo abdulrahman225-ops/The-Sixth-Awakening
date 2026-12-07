@@ -45,7 +45,7 @@ public class IronGaoler : BossController  // the Iron Gaoler inherits everything
 
         if (state == 0) //walk towards Kael
         {
-            vulnerable = false;  // guarded while walking
+            vulnerable = false;  // not open while walking (hits do normal damage)
             FacePlayer();  // look at Kael
             float distance = Mathf.Abs(player.transform.position.x - transform.position.x);  // how far away Kael is
             if (distance > attackRange - 0.6f)  // if Kael is out of reach
@@ -88,7 +88,7 @@ public class IronGaoler : BossController  // the Iron Gaoler inherits everything
             if (timer <= 0)  // when the rest ends
             {
                 state = 0;  // back to walking
-                vulnerable = false;  // guarded again
+                vulnerable = false;  // the open window is over (normal damage again)
                 timer = angry ? 0.6f : 1f;  // wait before the next attack
             }
         }
