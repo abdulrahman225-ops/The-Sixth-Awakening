@@ -1,0 +1,12 @@
+OK clip midgame-cracks-in-the-dream 12.0s, next Level4_CorruptedSanctuary
+Assets/TheSixthAwakening/Scenes/MainMenu.unity
+Assets/TheSixthAwakening/Scenes/OpeningCutscene.unity
+Assets/TheSixthAwakening/Scenes/Level2_BurningRooftops.unity
+Assets/TheSixthAwakening/Scenes/Level3_HallOfStolenVoices.unity
+Assets/TheSixthAwakening/Scenes/MidgameCutscene.unity
+Assets/TheSixthAwakening/Scenes/Level4_CorruptedSanctuary.unity
+Assets/TheSixthAwakening/Scenes/Level5_MirrorArena.unity
+Assets/TheSixthAwakening/Scenes/Level6_Complete.unity
+Assets/TheSixthAwakening/Scenes/GameOver.unity
+Assets/TheSixthAwakening/Scenes/FinaleGameOver.unity
+Assets/TheSixthAwakening/Scenes/FinaleVictory.unity

@@ -1,0 +1,16 @@
+PASS cutscene player is attached to the Level 6 controller
+PASS both cutscene videos import as video clips
+PASS defeating the Dream Sovereign starts The Awakening
+PASS gameplay is frozen while the cutscene plays
+PASS The Awakening video is playing
+PASS The Awakening is visible on screen
+PASS The Awakening has audio playing
+PASS Stage 3 timer does not run during the cutscene
+PASS The Awakening plays to the end and returns to Stage 3
+PASS Stage 3 resumes after the cutscene
+PASS retrying Stage 3 does not replay The Awakening
+PASS rescuing Kael starts The Last Chain
+PASS The Last Chain is visible on screen
+PASS skipping ends the cutscene and unfreezes the game
+PASS after The Last Chain the level goes straight to the victory scene
+COMPLETE: both cutscenes play in Level 6. The victory scene load is suppressed during this check.

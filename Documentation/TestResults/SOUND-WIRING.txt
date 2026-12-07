@@ -1,0 +1,26 @@
+Kael (lab player).dodgeSound = dodge-whoosh.mp3
+Kael (lab player).parryRaise = parry-raise.wav
+Memory fragment bronze.pickupSound = memory-pickup-2.mp3
+Memory fragment silver.pickupSound = memory-pickup-2.mp3
+Memory fragment gold.pickupSound = memory-pickup-1.mp3
+Memory Record.pickupSound = record-pickup.mp3
+Truth Shard.pickupSound = record-pickup.mp3
+Fire vent.warningSound = fire-vent-warning.wav
+Fire vent.activeSound = fire-vent-burst.wav
+Resonance barrier.activeSound = laser.wav
+Orbiting mirror shard.hit2 = laser.wav
+-- Level2_BurningRooftops
+Level Manager.checkpointSound = checkpoint-chime.wav
+Level Manager.bossMusic = boss-music-drone-pulse.wav
+Level Manager.levelMusic = level-music-dark-drone.mp3
+-- Level3_HallOfStolenVoices
+Level Manager.checkpointSound = checkpoint-chime.wav
+Level Manager.bossMusic = boss-music-drone-pulse.wav
+Central vault door (needs 4 Memory Records).openSound = door-thud.wav
+-- Level5_MirrorArena
+Level Manager.checkpointSound = checkpoint-chime.wav
+Level Manager.bossMusic = boss-music-drone-pulse.wav
+Level Manager.levelMusic = level-music-dark-drone.mp3
+Mirror seal (needs 3 Truth Shards).openSound = door-thud.wav
+HUD.flashSound = truth-flash.wav
+OK

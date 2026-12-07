@@ -1,0 +1,21 @@
+PASS inventory screen is attached to the Level 6 controller
+PASS inventory artwork loads
+PASS Kael starts with his three equipment entries
+PASS memories tab starts empty
+PASS collected memory pickups enter the inventory and still award score
+PASS a memory cannot be added twice
+PASS healing pickups are used immediately, not stored
+PASS touching a checkpoint sign grants the Awakening Mark
+PASS opening the inventory freezes gameplay
+PASS player cannot move while the inventory is open
+PASS selection moves across the grid
+PASS selection clamps to the 4 x 3 grid and empty slots are selectable
+PASS pause is ignored while the inventory is open
+PASS closing the inventory resumes gameplay
+PASS inventory cannot open while paused
+PASS Mira shows her own equipment from Stage 4
+PASS Crimson Thread is held after the reveal; seals are not yet
+PASS releasing the blue seal adds it to key items
+PASS inventory persists through a checkpoint retry
+PASS a new run clears collected items but keeps equipment
+COMPLETE: inventory checks passed. Keyboard and mouse input are exercised through the same public methods the keys call; a human should still confirm the feel.

@@ -1,0 +1,19 @@
+PASS additional staggered traps are saved in the scene
+PASS two arena-only traps increase boss-fight pressure
+PASS live traversal reaches 18
+PASS live traversal reaches 36
+PASS live traversal reaches 45
+PASS harder trap route reaches the airborne boss with live movement
+PASS Priest enters combat airborne with no gravity
+PASS aimed bolt, fan and nova all cast during real combat
+PASS magic travels left, right, up and down
+PASS flight includes a low sword-accessible recovery window
+PASS swept magic collision damages the player at range
+PASS timed frontal parry reflects a magic bolt
+PASS pause freezes magical projectiles
+PASS real sword hitbox reaches the flying boss during descent
+PASS the Priest stays open to attacks below half health (no shield in this version)
+PASS boss death clears every hostile projectile
+PASS retry restores health without stale magic bolts
+PASS no runtime errors in focused flying-boss checks
+COMPLETE: focused tests reposition actors and directly damage wards/boss to isolate phase and cleanup checks. Human difficulty tuning remains playtest work.

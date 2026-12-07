@@ -1,0 +1,53 @@
+PASS six-stage controller starts with full health
+PASS player and Veyr have local foot-aligned animation frames
+PASS Mira parchment message panel is connected
+PASS checkpoint uses generated awakening sign art
+PASS checkpoint uses generated awakening sign art
+PASS Mira retains 400 maximum health
+PASS Mira can jump past low red hazards to the gold seal
+PASS jump clears solid Veyr and reaches far-side shield conduit
+PASS HUD, projectile prefab, engine and rescue references assigned
+PASS Stage 1 hazards and gaps traversed into boss encounter
+PASS player walks into solid Veyr body without crossing or overlapping
+PASS sword windup does not apply instant distance damage
+PASS active hitbox damages boss exactly once per swing
+PASS out-of-range attack misses
+PASS backward-facing attack misses
+PASS timed frontal parry staggers the boss
+PASS damage immunity prevents repeated overlapping damage
+PASS hit reaction applies knockback
+PASS pause freezes movement and stamina
+PASS player survives boss combat
+PASS actual sword combat defeats Dream Sovereign and starts collapse
+PASS timed playable collapse reaches real throne room
+PASS movement reaches x=97
+PASS Mira activates first seal
+PASS movement reaches x=102.2
+PASS Mira projectile physically hits the dream residue
+PASS melee breaks the remaining residue
+PASS movement reaches x=108
+PASS second seal requires destroyed residue
+PASS movement reaches x=114
+PASS Stage 4 automatically unlocks final Veyr fight
+PASS engine conduits shield the real Veyr
+PASS engine conduit broken through combat: 96
+PASS engine conduit broken through combat: 103
+PASS engine conduit broken through combat: 113
+PASS all conduits remove Veyr's shield
+PASS unshielded Veyr takes full damage
+PASS player survives boss combat
+PASS defeating real Veyr begins last-chain rescue
+PASS rescue chain broken: 96
+PASS rescue chain broken: 104
+PASS rescue chain broken: 112
+PASS movement reaches x=114
+PASS all chains and final interaction complete the rescue
+PASS rescue completion is one-shot and cannot be retried or killed
+PASS sound effects and ambience produce audio output
+PASS fall returns to the latest checkpoint
+PASS death consumes one life
+PASS retry after death does not charge a second life
+PASS rescue cannot complete while chains remain
+PASS freed Kael animates and departs with Mira
+PASS ending loads the real victory scene
+COMPLETE: focused physics/combat checks and six-stage transition sequence passed. Test repositions actors for isolated combat/conduit/chain checks; this is not a human difficulty-balance certification.
