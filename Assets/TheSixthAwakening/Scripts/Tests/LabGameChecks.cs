@@ -444,8 +444,14 @@ public class LabGameChecks : MonoBehaviour  // the lab levels checks
         yield return new WaitForSeconds(.6f);  // wait a moment
         Line(gaoler.active && gaoler.bossHud.activeSelf, "L1 entering the arena starts the Iron Gaoler fight and shows the boss health frame");  // the fight started and his health bar shows
         Line(gaoler.healthText.text == "HP 300 / 300", "L1 boss bar shows the Gaoler's health (" + gaoler.healthText.text + ")");  // 300 health shown
+        float holdX = gaoler.transform.position.x;  // where he stands while his opening line shows
+        gaoler.TakeHit(28);  // a sword hit while he is still talking
+        yield return new WaitForSeconds(2f);  // wait 2 seconds (the line is still on the scroll)
+        Line(MessageDisplay.IsShowing() && gaoler.holding && !gaoler.warning.enabled && Mathf.Abs(gaoler.transform.position.x - holdX) < .05f && gaoler.health == 300, "L1 the Gaoler holds still (no attacks, no damage) while his opening line is on screen");  // he waited
+        float arenaWidth = GameObject.Find("Exit Gate").transform.position.x - GameObject.Find("Arena Gate").transform.position.x;  // distance between the two gates
+        Line(arenaWidth > 17f, "L1 the boss arena is wide (" + arenaWidth.ToString("0.0") + " units between the gates)");  // the arena is big
         bool warned = false, swing = false, sweep = false, hurt = false;  // what was seen
-        float end = Time.time + 14;  // watch for 14 seconds
+        float end = Time.time + 26;  // watch for 26 seconds (he reads, walks over, then attacks)
         while (Time.time < end && !(swing && sweep && hurt))  // until everything was seen
         {
             if (gaoler.warning.enabled && !warned) { warned = true; yield return Shot("L1-05-gaoler-warning"); }  // the first warning: save a picture

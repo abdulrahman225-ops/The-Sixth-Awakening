@@ -32,6 +32,11 @@ public class MessageDisplay : MonoBehaviour  // the message display script, on t
         instance.hideTime = Time.time + seconds;  // hide it after the given seconds
     }
 
+    public static bool IsShowing()  // true while a message is on the scroll (bosses wait for the player to read it)
+    {
+        return instance != null && instance.panel.activeSelf;  // there is a scroll and it is showing
+    }
+
     void Update()  // Update runs once every frame
     {
         if (panel.activeSelf && Time.time > hideTime)  // the scroll is showing and its time is up

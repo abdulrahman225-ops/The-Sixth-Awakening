@@ -38,7 +38,18 @@ public class IronGaoler : BossController  // the Iron Gaoler inherits everything
         {
             anim.speed = 1f;  // normal animation speed
         }
+        holding = false;  // not waiting unless a message is showing (checked below)
         if (!active || PauseResume.paused) return;  // do nothing outside the fight or while paused
+
+        //a message is on the scroll (like his opening line): he waits so the player can read it, then fights
+        if (state == 0 && MessageDisplay.IsShowing())  // walking step (not in the middle of an attack) and a message is showing
+        {
+            holding = true;  // hold the fight (hits are ignored too)
+            vulnerable = false;  // not open while waiting
+            FacePlayer();  // keep looking at Kael
+            PlayLoop("idle");  // stand still
+            return;  // skip the attack pattern this frame (the attack timer does not count down)
+        }
 
         bool angry = health < maxHealth / 2;    //below half health he recovers faster
         timer = timer - Time.deltaTime;  // count the current step down

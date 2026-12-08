@@ -26,6 +26,7 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
     public bool active = false;  // true while the fight is going on
     public bool vulnerable = false;  // true while the boss is open (recovering or staggered): hits do extra damage
     public bool defeated = false;  // true once the boss is beaten
+    public bool holding = false;  // true while the boss waits for the player to read a message (no attacks, no damage)
 
     public AudioClip hitSound;  // sound when the sword hits the boss
     public AudioClip warningSound;  // sound when a floor warning appears
@@ -115,6 +116,7 @@ public class BossController : MonoBehaviour  // the boss super class; every lab 
     public void TakeHit(int damage)  // called by the player's sword
     {
         if (!active || defeated) return;  // ignore hits outside the fight
+        if (holding) return;  // the fight has not really started yet (the player is reading a message)
         if (vulnerable)  // the boss is open (recovering or staggered), like Level 6's stagger bonus
         {
             damage = damage + 12;  // 12 extra damage

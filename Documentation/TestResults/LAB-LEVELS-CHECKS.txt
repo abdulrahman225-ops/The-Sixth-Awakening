@@ -6,7 +6,7 @@ PASS L1 opening line: Kael wakes in a ruined cell
 PASS L1 the cell gate is locked at the start
 PASS L1 the cell gate opens by itself after 3 seconds
 PASS L1 objective points to the arena winch (Climb out of the cell block and find the arena winch.)
-PASS L1 rising platform moves between its points (0.35)
+PASS L1 rising platform moves between its points (0.34)
 PASS L1 the spike bed hurts and sends Kael back (150 -> 125)
 PASS L1 climb checkpoint activates
 PASS L1 the arena gate is shut until the winch is pulled
@@ -14,10 +14,12 @@ PASS L1 standing at the winch shows the E prompt
 PASS L1 pulling the winch opens the arena gate
 PASS L1 entering the arena starts the Iron Gaoler fight and shows the boss health frame
 PASS L1 boss bar shows the Gaoler's health (HP 300 / 300)
+PASS L1 the Gaoler holds still (no attacks, no damage) while his opening line is on screen
+PASS L1 the boss arena is wide (18.2 units between the gates)
 PASS L1 the Gaoler shows a floor warning before attacking
 PASS L1 the Gaoler alternates heavy swing and low sweep (swing True, sweep True)
 PASS L1 the Gaoler's attacks can hurt Kael
-PASS L1 Iron Gaoler defeated (only hit during recovery)
+PASS L1 Iron Gaoler defeated
 PASS L1 the exit gate opens after the Gaoler falls
 PASS L1 Kael glimpses the chain on his wrist
 PASS L1 exit loads Level 2
@@ -41,7 +43,7 @@ PASS L2 Huntress shows a floor warning before attacking
 PASS L2 Huntress attacks can hurt Kael
 PASS L2 Kael cannot walk through the Red Huntress
 PASS L2 a running jump carries Kael over the Red Huntress
-PASS L2 Red Huntress defeated (only hit during recovery)
+PASS L2 Red Huntress defeated
 PASS L2 exit (broken roof hatch) opens after the boss
 PASS L2 exit loads Level 3
 PASS L3 objective counts Memory Records (Find the Memory Records in the archive (0 / 4). The vault opens when all are found.)
@@ -82,7 +84,7 @@ PASS L5 the knight stops to recover after its echo (open to strikes)
 PASS L5 the knight copies Kael's jump with a leap onto his spot
 PASS L5 the knight's attacks can hurt Kael
 PASS L5 at half health a flash of the real throne room interrupts the fight
-PASS L5 Mirror Knight defeated (only hit during recovery)
+PASS L5 Mirror Knight defeated
 PASS L5 the mirror portal opens after the knight shatters
 PASS L5 exit loads Level 6
 PASS Menu: Select Level opens the level list
